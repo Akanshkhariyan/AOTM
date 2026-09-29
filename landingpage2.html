@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusMart | Discover What's Next</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --ink: #171717;
+      --cream: #f7f5ef;
+      --blue: #3155ff;
+      --blue-dark: #203bd0;
+      --muted: #777875;
+      --line: #deded8;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    h1, h2, h3, h4, h5, .brand {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    .main-navbar {
+      background: rgba(247, 245, 239, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -1px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: white;
+      border-radius: 8px;
+      margin-right: 7px;
+      font-size: 1rem;
+    }
+
+    .nav-link {
+      color: #555 !important;
+      font-size: .9rem;
+      font-weight: 500;
+      margin: 0 8px;
+    }
+
+    .nav-link:hover {
+      color: var(--blue) !important;
+    }
+
+    .nav-icon-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      transition: .2s;
+    }
+
+    .nav-icon-btn:hover {
+      background: var(--ink);
+      color: white;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--blue);
+      color: white;
+      font-size: .65rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 35px 0 70px;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .hero-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 600;
+      letter-spacing: -5px;
+      line-height: .98;
+      max-width: 700px;
+    }
+
+    .hero h1 em {
+      color: var(--blue);
+      font-style: normal;
+    }
+
+    .hero-description {
+      max-width: 430px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .hero-actions .btn {
+      padding: 13px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .btn-nexusmart {
+      background: var(--blue);
+      color: white;
+      border: 1px solid var(--blue);
+    }
+
+    .btn-nexusmart:hover {
+      background: var(--blue-dark);
+      color: white;
+    }
+
+    .btn-outline-nexusmart {
+      border: 1px solid #bcbcb5;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .btn-outline-nexusmart:hover {
+      background: var(--ink);
+      color: white;
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      min-height: 470px;
+      background: #e5e4dd;
+      border-radius: 25px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      border: 1px solid #c6c6bd;
+      border-radius: 50%;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid #c6c6bd;
+      border-radius: 50%;
+    }
+
+    .hero-product {
+      width: 240px;
+      height: 290px;
+      background: #1b1b1b;
+      border-radius: 20px;
+      transform: rotate(-9deg);
+      position: relative;
+      z-index: 2;
+      box-shadow: 20px 25px 45px #00000020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-product i {
+      font-size: 8rem;
+      color: #f5f4ed;
+    }
+
+    .hero-product-label {
+      position: absolute;
+      bottom: 22px;
+      left: 25px;
+      color: white;
+      font-size: .75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .floating-note {
+      position: absolute;
+      z-index: 3;
+      background: white;
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 30px #00000012;
+      font-size: .8rem;
+    }
+
+    .note-top {
+      top: 28px;
+      right: 25px;
+    }
+
+    .note-bottom {
+      bottom: 28px;
+      left: 25px;
+    }
+
+    .note-number {
+      display: block;
+      color: var(--blue);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* TREND STRIP */
+    .trend-strip {
+      background: var(--ink);
+      color: white;
+      padding: 17px 0;
+      overflow: hidden;
+    }
+
+    .trend-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: .75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .trend-content span {
+      color: #b9b9b2;
+    }
+
+    .trend-content i {
+      color: var(--blue);
+      margin-right: 8px;
+    }
+
+    /* SECTION COMMON */
+    .section-space {
+      padding: 95px 0;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      letter-spacing: -2px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 430px;
+      line-height: 1.7;
+    }
+
+    /* CATEGORY GRID */
+    .category-tile {
+      min-height: 260px;
+      border-radius: 20px;
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s;
+    }
+
+    .category-tile:hover {
+      transform: translateY(-6px);
+    }
+
+    .category-tile h3 {
+      position: relative;
+      z-index: 2;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .category-tile p {
+      position: relative;
+      z-index: 2;
+      font-size: .85rem;
+      max-width: 160px;
+    }
+
+    .category-tile i {
+      position: absolute;
+      font-size: 8rem;
+      right: 15px;
+      bottom: -10px;
+      opacity: .18;
+    }
+
+    .tile-blue {
+      background: var(--blue);
+      color: white;
+    }
+
+    .tile-blue p {
+      color: #dce2ff;
+    }
+
+    .tile-dark {
+      background: #202020;
+      color: white;
+    }
+
+    .tile-dark p {
+      color: #b8b8b8;
+    }
+
+    .tile-sand {
+      background: #e7d7bd;
+      color: #32281c;
+    }
+
+    .tile-sand p {
+      color: #75644c;
+    }
+
+    .tile-white {
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .tile-white p {
+      color: var(--muted);
+    }
+
+    .tile-wide {
+      min-height: 220px;
+    }
+
+    /* PRODUCT SECTION */
+    .product-section {
+      background: white;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 9px 17px;
+      border-radius: 50px;
+      font-size: .8rem;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+
+    .product-card {
+      height: 100%;
+      background: white;
+      transition: transform .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      height: 280px;
+      border-radius: 17px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image i {
+      font-size: 6.5rem;
+      transition: transform .3s;
+    }
+
+    .product-card:hover .product-image i {
+      transform: scale(1.08);
+    }
+
+    .product-image.blue-bg {
+      background: #e7ebff;
+      color: var(--blue);
+    }
+
+    .product-image.orange-bg {
+      background: #f5e4d2;
+      color: #b86b27;
+    }
+
+    .product-image.green-bg {
+      background: #dcebe0;
+      color: #39754c;
+    }
+
+    .product-image.purple-bg {
+      background: #e9e0f4;
+      color: #7953a6;
+    }
+
+    .product-image.yellow-bg {
+      background: #f4edc8;
+      color: #a58a00;
+    }
+
+    .product-image.dark-bg {
+      background: #e4e4e4;
+      color: #303030;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: white;
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 50px;
+      font-size: .68rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .quick-view {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: white;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .25s;
+      z-index: 2;
+    }
+
+    .product-card:hover .quick-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-meta {
+      padding-top: 18px;
+    }
+
+    .product-meta h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .product-meta p {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      font-weight: 700;
+    }
+
+    .product-price del {
+      color: #999;
+      font-size: .8rem;
+      font-weight: 400;
+      margin-left: 7px;
+    }
+
+    .add-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 50px;
+      padding: 7px 13px;
+      font-size: .75rem;
+      transition: .2s;
+    }
+
+    .add-btn:hover {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    /* FEATURE BANNER */
+    .feature-banner {
+      background: #dce4ff;
+      border-radius: 25px;
+      padding: 50px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feature-banner h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 600;
+      letter-spacing: -2px;
+      max-width: 500px;
+    }
+
+    .feature-banner p {
+      color: #59647e;
+      max-width: 430px;
+      line-height: 1.7;
+    }
+
+    .feature-circle {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--blue);
+      right: -60px;
+      bottom: -120px;
+      opacity: .9;
+    }
+
+    .feature-circle::after {
+      content: "N";
+      position: absolute;
+      font-family: 'Space Grotesk';
+      font-size: 12rem;
+      font-weight: 700;
+      color: white;
+      top: -80px;
+      left: 40px;
+      opacity: .9;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: var(--ink);
+      color: white;
+      padding: 75px 0;
+    }
+
+    .newsletter h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -2px;
+    }
+
+    .newsletter p {
+      color: #a9a9a3;
+    }
+
+    .newsletter-form {
+      max-width: 480px;
+    }
+
+    .newsletter-form input {
+      border: 1px solid #555;
+      background: #292929;
+      color: white;
+      border-radius: 50px 0 0 50px;
+      padding: 14px 20px;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #888;
+    }
+
+    .newsletter-form button {
+      border-radius: 0 50px 50px 0;
+      background: var(--blue);
+      color: white;
+      border: 0;
+      padding: 0 22px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid #333;
+      color: #999;
+      padding: 30px 0;
+    }
+
+    footer .brand {
+      color: white;
+    }
+
+    footer a {
+      color: #999;
+      font-size: .85rem;
+      margin-left: 20px;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    /* TOAST */
+    .nexusmart-toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--ink);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px #00000025;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: .3s;
+      font-size: .85rem;
+    }
+
+    .nexusmart-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 991px) {
+      .hero {
+        padding-top: 25px;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .feature-banner {
+        padding: 35px;
+      }
+
+      .quick-view {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .hero {
+        padding-bottom: 45px;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+      }
+
+      .hero-product {
+        width: 180px;
+        height: 220px;
+      }
+
+      .hero-product i {
+        font-size: 6rem;
+      }
+
+      .floating-note {
+        padding: 10px 13px;
+      }
+
+      .note-top {
+        right: 12px;
+      }
+
+      .note-bottom {
+        left: 12px;
+      }
+
+      .section-space {
+        padding: 65px 0;
+      }
+
+      .product-image {
+        height: 210px;
+      }
+
+      .feature-banner {
+        padding: 28px;
+      }
+
+      .feature-circle {
+        width: 200px;
+        height: 200px;
+        right: -70px;
+        bottom: -100px;
+      }
+
+      .feature-circle::after {
+        font-size: 8rem;
+        top: -45px;
+        left: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg main-navbar sticky-top">
+    <div class="container py-2">
+
+      <a class="navbar-brand brand" href="#">
+        <span class="brand-mark">N</span>NexusMart
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#nexusMartNav"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nexusMartNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#discover">Discover</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Trending</a></li>
+          <li class="nav-item"><a class="nav-link" href="#journal">Journal</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <button class="nav-icon-btn" onclick="focusSearch()" title="Search">
+            <i class="bi bi-search"></i>
+          </button>
+
+          <button class="nav-icon-btn position-relative" onclick="showCart()" title="Cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="discover">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+          <span class="hero-label">The new way to discover</span>
+
+          <h1 class="mt-4">
+            Find things<br>
+            that feel <em>right.</em>
+          </h1>
+
+          <p class="hero-description mt-4">
+            A curated marketplace for thoughtful products, fresh ideas, and everyday essentials designed for modern living.
+          </p>
+
+          <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+            <a href="#products" class="btn btn-nexusmart">
+              Explore Collection <i class="bi bi-arrow-up-right ms-2"></i>
+            </a>
+            <a href="#categories" class="btn btn-outline-nexusmart">
+              Browse Categories
+            </a>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mt-5">
+            <div class="d-flex">
+              <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center"
+                   style="width:32px;height:32px;font-size:.7rem;border:2px solid var(--cream);">A</div>
+              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                   style="width:32px;height:32px;font-size:.7rem;border:2px solid var(--cream);margin-left:-9px;">K</div>
+              <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center"
+                   style="width:32px;height:32px;font-size:.7rem;border:2px solid var(--cream);margin-left:-9px;">M</div>
+            </div>
+            <small class="text-secondary">Trusted by curious shoppers worldwide</small>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-visual">
+
+            <div class="floating-note note-top">
+              <span class="note-number">24k+</span>
+              Products discovered
+            </div>
+
+            <div class="hero-product">
+              <i class="bi bi-headphones"></i>
+              <span class="hero-product-label">Featured / 001</span>
+            </div>
+
+            <div class="floating-note note-bottom">
+              <i class="bi bi-stars text-primary me-2"></i>
+              <strong>Editor's pick</strong>
+              <br>
+              <small class="text-secondary">Designed for your everyday</small>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TREND STRIP -->
+  <div class="trend-strip">
+    <div class="container">
+      <div class="trend-content">
+        <span><i class="bi bi-stars"></i> New arrivals weekly</span>
+        <span><i class="bi bi-box-seam"></i> Carefully curated products</span>
+        <span><i class="bi bi-shield-check"></i> Shop with confidence</span>
+        <span><i class="bi bi-arrow-repeat"></i> Easy returns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section-space" id="categories">
+    <div class="container">
+
+      <div class="row align-items-end mb-5">
+        <div class="col-md-7">
+          <span class="eyebrow">Explore your interests</span>
+          <h2 class="section-heading mt-3 mb-0">A little bit of<br>everything you love.</h2>
+        </div>
+        <div class="col-md-5 mt-3 mt-md-0">
+          <p class="section-subtitle mb-0">
+            From useful tech to beautiful everyday objects, discover products that fit your lifestyle.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <div class="category-tile tile-blue tile-wide">
+            <span class="eyebrow text-white-50">01 / Tech</span>
+            <h3 class="mt-3">Smart<br>Technology</h3>
+            <p>Tools that make life simpler and more connected.</p>
+            <i class="bi bi-cpu"></i>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="category-tile tile-dark tile-wide">
+            <span class="text-secondary small">02 / Style</span>
+            <h3 class="mt-3">Modern<br>Essentials</h3>
+            <p class="text-secondary">Thoughtful pieces for your everyday routine.</p>
+            <i class="bi bi-watch"></i>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="category-tile tile-sand">
+            <span class="small opacity-75">03 / Home</span>
+            <h3 class="mt-4">Home<br>Objects</h3>
+            <p>Small details. Big difference.</p>
+            <i class="bi bi-lamp"></i>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="category-tile tile-white">
+            <span class="small text-secondary">04 / Play</span>
+            <h3 class="mt-4">Gaming<br>& Fun</h3>
+            <p>Level up your free time.</p>
+            <i class="bi bi-controller"></i>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="category-tile tile-blue">
+            <span class="small text-white-50">05 / More</span>
+            <h3 class="mt-4">Daily<br>Discoveries</h3>
+            <p>Unexpected finds worth knowing.</p>
+            <i class="bi bi-compass"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section-space product-section" id="products">
+    <div class="container">
+
+      <div class="row align-items-end mb-4">
+        <div class="col-md-6">
+          <span class="eyebrow">Curated for you</span>
+          <h2 class="section-heading mt-3 mb-0">Trending now.</h2>
+        </div>
+
+        <div class="col-md-6 mt-4 mt-md-0">
+          <div class="filter-row justify-content-md-end">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+            <button class="filter-btn" onclick="filterProducts('tech', this)">Tech</button>
+            <button class="filter-btn" onclick="filterProducts('home', this)">Home</button>
+            <button class="filter-btn" onclick="filterProducts('style', this)">Style</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4" id="productGrid">
+
+        <!-- PRODUCT 1 -->
+        <div class="col-6 col-lg-4 product-item" data-category="tech">
+          <div class="product-card">
+            <div class="product-image blue-bg">
+              <span class="product-tag">BESTSELLER</span>
+              <i class="bi bi-headphones"></i>
+              <button class="quick-view" onclick="quickView('Aero Wireless Headphones')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="product-meta">
+              <h5>Aero Wireless Headphones</h5>
+              <p>Immersive sound · Tech</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹2,499</span>
+                <button class="add-btn" onclick="addToCart('Aero Wireless Headphones')">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="col-6 col-lg-4 product-item" data-category="style">
+          <div class="product-card">
+            <div class="product-image orange-bg">
+              <span class="product-tag">NEW</span>
+              <i class="bi bi-watch"></i>
+              <button class="quick-view" onclick="quickView('Orbit Minimal Watch')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="product-meta">
+              <h5>Orbit Minimal Watch</h5>
+              <p>Timeless design · Style</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹1,899</span>
+                <button class="add-btn" onclick="addToCart('Orbit Minimal Watch')">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="col-6 col-lg-4 product-item" data-category="home">
+          <div class="product-card">
+            <div class="product-image green-bg">
+              <i class="bi bi-lamp"></i>
+              <button class="quick-view" onclick="quickView('Halo Desk Lamp')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="product-meta">
+              <h5>Halo Desk Lamp</h5>
+              <p>Warm ambient light · Home</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹1,299</span>
+                <button class="add-btn" onclick="addToCart('Halo Desk Lamp')">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 4 -->
+        <div class="col-6 col-lg-4 product-item" data-category="tech">
+          <div class="product-card">
+            <div class="product-image purple-bg">
+              <span class="product-tag">POPULAR</span>
+              <i class="bi bi-keyboard"></i>
+              <button class="quick-view" onclick="quickView('Pulse Mechanical Keyboard')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="product-meta">
+              <h5>Pulse Mechanical Keyboard</h5>
+              <p>Precision typing · Tech</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹3,499</span>
+                <button class="add-btn" onclick="addToCart('Pulse Mechanical Keyboard')">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 5 -->
+        <div class="col-6 col-lg-4 product-item" data-category="home">
+          <div class="product-card">
+            <div class="product-image yellow-bg">
+              <i class="bi bi-cup-hot"></i>
+              <button class="quick-view" onclick="quickView('Form Ceramic Mug')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="product-meta">
+              <h5>Form Ceramic Mug</h5>
+              <p>Everyday rituals · Home</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹599</span>
+                <button class="add-btn" onclick="addToCart('Form Ceramic Mug')">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 6 -->
+        <div class="col-6 col-lg-4 product-item" data-category="style">
+          <div class="product-card">
+            <div class="product-image dark-bg">
+              <span class="product-tag">LIMITED</span>
+              <i class="bi bi-backpack"></i>
+              <button class="quick-view" onclick="quickView('Daily Carry Backpack')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="product-meta">
+              <h5>Daily Carry Backpack</h5>
+              <p>Functional carry · Style</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="product-price">₹2,199</span>
+                <button class="add-btn" onclick="addToCart('Daily Carry Backpack')">
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <button class="btn btn-outline-nexusmart rounded-pill px-4" onclick="showToast('More products are coming soon!')">
+          View All Products <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURE BANNER -->
+  <section class="section-space" id="journal">
+    <div class="container">
+      <div class="feature-banner">
+        <div class="row align-items-center position-relative" style="z-index:2;">
+          <div class="col-lg-7">
+            <span class="eyebrow">NexusMart Journal / 001</span>
+            <h2 class="mt-3">Good design makes everyday life better.</h2>
+            <p class="mt-3">
+              Explore ideas, product stories, and inspiration for creating a more intentional everyday.
+            </p>
+            <button class="btn btn-nexusmart rounded-pill mt-3" onclick="showToast('Journal articles coming soon!')">
+              Read Our Stories <i class="bi bi-arrow-up-right ms-2"></i>
+            </button>
+          </div>
+
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="text-end">
+              <i class="bi bi-stars" style="font-size: 9rem; color: var(--blue);"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-circle"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="eyebrow text-white-50">Stay curious</span>
+          <h2 class="mt-3">Get the good stuff,<br>straight to your inbox.</h2>
+          <p class="mt-3 mb-0">
+            New products, useful ideas, and occasional surprises. No clutter.
+          </p>
+        </div>
+
+        <div class="col-lg-6">
+          <form class="input-group newsletter-form ms-lg-auto" onsubmit="subscribe(event)">
+            <input
+              type="email"
+              id="emailInput"
+              class="form-control"
+              placeholder="Your email address"
+              required
+            >
+            <button type="submit" class="btn">Subscribe</button>
+          </form>
+          <small class="text-secondary d-block mt-3">
+            By subscribing, you agree to receive updates from NexusMart.
+          </small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          <a href="#" class="brand">
+            <span class="brand-mark">N</span>NexusMart
+          </a>
+          <small class="d-block mt-2">© 2026 NexusMart. Portfolio project by Akansh.</small>
+        </div>
+
+        <div>
+          <a href="#discover">Discover</a>
+          <a href="#categories">Categories</a>
+          <a href="#products">Products</a>
+          <a href="#journal">Journal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST MESSAGE -->
+  <div class="nexusmart-toast" id="toast"></div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let cartCount = 0;
+
+    // Add item to cart
+    function addToCart(productName) {
+      cartCount++;
+      document.getElementById("cartCount").textContent = cartCount;
+      showToast(productName + " added to your bag.");
+    }
+
+    // Cart button
+    function showCart() {
+      if (cartCount === 0) {
+        showToast("Your bag is empty. Discover something new!");
+      } else {
+        showToast("Your bag contains " + cartCount + " item(s).");
+      }
+    }
+
+    // Quick view
+    function quickView(productName) {
+      showToast("Quick view: " + productName);
+    }
+
+    // Search button
+    function focusSearch() {
+      document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+      });
+      showToast("Explore our trending products below.");
+    }
+
+    // Product category filtering
+    function filterProducts(category, button) {
+      const products = document.querySelectorAll(".product-item");
+      const buttons = document.querySelectorAll(".filter-btn");
+
+      buttons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      products.forEach(product => {
+        if (category === "all" || product.dataset.category === category) {
+          product.style.display = "";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+
+    // Newsletter
+    function subscribe(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("emailInput").value;
+      showToast("Thanks! " + email + " has been subscribed.");
+      event.target.reset();
+    }
+
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
