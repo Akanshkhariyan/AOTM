@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier & Thought // Essays on Design & Simplicity</title>
+    <style>
+        :root {
+            --bg: #fdfbf7;
+            --card-bg: #f7f3ed;
+            --text: #2c2a29;
+            --accent: #c86d51;
+            --accent-hover: #a35239;
+            --muted: #7d7a78;
+            --border: #eae5df;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            font-family: 'Georgia', serif; 
+            line-height: 1.8; 
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 0 24px; 
+            width: 100%;
+        }
+
+        /* Full Page Scroll Setup */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 100px 0 60px;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           Navigation Bar
+           ========================================================================== */
+        header { 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border); 
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand { 
+            font-size: 1.4rem; 
+            font-style: italic; 
+            letter-spacing: -0.5px; 
+            text-decoration: none;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .brand:hover {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            font-family: sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Section Headings */
+        .section-tag {
+            font-family: sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        /* ==========================================================================
+           Page 1: Hero Section
+           ========================================================================== */
+        .hero {
+            text-align: center;
+        }
+
+        .hero .tagline { 
+            color: var(--muted); 
+            font-family: sans-serif; 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin-bottom: 20px; 
+        }
+
+        .hero-title { 
+            font-size: 3.2rem; 
+            font-weight: normal; 
+            line-height: 1.25; 
+            margin-bottom: 24px; 
+        }
+
+        .intro { 
+            font-size: 1.25rem; 
+            color: var(--muted); 
+            max-width: 650px;
+            margin: 0 auto 40px; 
+        }
+
+        .btn {
+            display: inline-block;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px 28px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--bg);
+        }
+
+        /* ==========================================================================
+           Page 2: Essays (Interactive Filter & Expandable Content)
+           ========================================================================== */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            font-family: sans-serif;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 20px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--card-bg);
+        }
+
+        .article-preview { 
+            margin-bottom: 24px; 
+            padding: 24px; 
+            background: var(--card-bg);
+            border: 1px solid var(--border); 
+            transition: var(--transition);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .article-preview:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .article-meta { 
+            font-family: sans-serif; 
+            font-size: 0.8rem; 
+            color: var(--accent); 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-bottom: 8px; 
+        }
+
+        .article-preview h2 { 
+            font-size: 1.6rem; 
+            margin-bottom: 12px; 
+            font-weight: normal; 
+        }
+
+        .article-preview p { 
+            color: var(--muted); 
+            font-size: 1rem; 
+        }
+
+        .article-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .article-preview.expanded .article-body {
+            max-height: 200px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+        }
+
+        /* ==========================================================================
+           Page 3: Philosophy / Manifesto
+           ========================================================================== */
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .manifesto-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            transition: var(--transition);
+        }
+
+        .manifesto-card:hover {
+            background: var(--card-bg);
+            border-color: var(--accent);
+        }
+
+        .manifesto-card h3 {
+            font-weight: normal;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .manifesto-card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        /* ==========================================================================
+           Page 4: Newsletter / Interactive Form
+           ========================================================================== */
+        .newsletter-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .form-wrap {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 30px auto 0;
+        }
+
+        .form-wrap input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            font-family: serif;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-wrap input:focus {
+            border-color: var(--accent);
+        }
+
+        .form-message {
+            margin-top: 16px;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            color: var(--accent);
+            display: none;
+        }
+
+        /* ==========================================================================
+           Page 5: Contact & Footer
+           ========================================================================== */
+        .contact-section {
+            justify-content: space-between;
+            padding-bottom: 0;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 24px;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .contact-links a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-links a:hover {
+            color: var(--accent-hover);
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 40px 0; 
+            font-family: sans-serif; 
+            font-size: 0.85rem; 
+            color: var(--muted); 
+            width: 100%;
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .form-wrap { flex-direction: column; }
+            .form-wrap button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Header Navigation -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#home" class="brand">Atelier & Thought</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-item">Home</a></li>
+                    <li><a href="#essays" class="nav-item">Essays</a></li>
+                    <li><a href="#manifesto" class="nav-item">Manifesto</a></li>
+                    <li><a href="#newsletter" class="nav-item">Dispatch</a></li>
+                    <li><a href="#contact" class="nav-item">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page 1: Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="tagline">Essays on Design & Simplicity</div>
+            <h1 class="hero-title">Crafting meaningful spaces in a noisy digital world.</h1>
+            <p class="intro">We explore slow design, intentional living, and the art of subtle digital craftsmanship.</p>
+            <a href="#essays" class="btn">Explore Essays</a>
+        </div>
+    </section>
+
+    <!-- Page 2: Essays Section (Interactive Filter & Expandable Content) -->
+    <section id="essays">
+        <div class="container">
+            <div class="section-tag">Featured Writings</div>
+            <h2 class="section-title">Selected Publications</h2>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterEssays('all', this)">All</button>
+                <button class="filter-btn" onclick="filterEssays('design', this)">Design Philosophy</button>
+                <button class="filter-btn" onclick="filterEssays('typography', this)">Typography</button>
+            </div>
+
+            <article class="article-preview" data-category="design" onclick="toggleArticle(this)">
+                <div class="article-meta">Design Philosophy — Sept 2026</div>
+                <h2>The Elegance of Restraint</h2>
+                <p>Removing non-essentials reveals the true essence of structure, allowing content to breathe and resonate clearly with the audience.</p>
+                <div class="article-body">
+                    By strictly evaluating every visual line, layout element, and interaction, we create intuitive experiences where clarity is paramount and distraction is systematically minimized.
+                </div>
+            </article>
+
+            <article class="article-preview" data-category="typography" onclick="toggleArticle(this)">
+                <div class="article-meta">Typography — Aug 2026</div>
+                <h2>Serif Fonts in Modern Interfaces</h2>
+                <p>Why traditional typography is making a powerful return to modern screen design and digital publications.</p>
+                <div class="article-body">
+                    Serif typefaces ground digital experiences with editorial warmth and literary depth, bridging centuries of printing history with high-resolution screen rendering.
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Page 3: Philosophy / Manifesto Section -->
+    <section id="manifesto">
+        <div class="container">
+            <div class="section-tag">Our Ethos</div>
+            <h2 class="section-title">The Slow Design Principles</h2>
+
+            <div class="manifesto-grid">
+                <div class="manifesto-card">
+                    <h3>01. Intentionality</h3>
+                    <p>Every element must serve a singular purpose. If a piece does not clarify or enrich, it is quietly removed.</p>
+                </div>
+                <div class="manifesto-card">
+                    <h3>02. Digital Longevity</h3>
+                    <p>Building interfaces and prose that age gracefully over decades rather than fading with seasonal trends.</p>
+                </div>
+                <div class="manifesto-card">
+                    <h3>03. Quiet UX</h3>
+                    <p>Respecting the reader's focus by creating calming digital spaces free of aggressive overlays and visual clutter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: Newsletter Section (Interactive Form) -->
+    <section id="newsletter">
+        <div class="container">
+            <div class="newsletter-box">
+                <div class="section-tag">Weekly Journal</div>
+                <h2 class="section-title" style="margin-bottom: 12px;">Subscribe to The Atelier Dispatch</h2>
+                <p style="color: var(--muted); max-width: 500px; margin: 0 auto;">A curated letter on slow design, typography, and digital art delivered directly to your inbox every Sunday.</p>
+                
+                <form class="form-wrap" onsubmit="handleSubscribe(event)">
+                    <input type="email" id="email-input" placeholder="Enter your email address..." required>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+                <div id="form-message" class="form-message">Thank you for subscribing to our dispatch.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 5: Contact & Footer Section -->
+    <section id="contact" class="contact-section">
+        <div class="container contact-content">
+            <div class="section-tag">Get in Touch</div>
+            <h2 class="section-title">Initiate a Conversation</h2>
+            <p style="color: var(--muted);">Whether you have a query about our essays, editorial submissions, or potential creative collaborations, our studio doors are open.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:hello@atelierandthought.com">hello@atelierandthought.com</a>
+                <a href="#">Read Archive</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Atelier & Thought. Printed in HTML.</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Article Expand/Collapse Functionality
+        function toggleArticle(element) {
+            element.classList.toggle('expanded');
+        }
+
+        // Category Filter Functionality
+        function filterEssays(category, btn) {
+            // Update active button state
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Filter articles
+            const articles = document.querySelectorAll('.article-preview');
+            articles.forEach(article => {
+                if (category === 'all' || article.getAttribute('data-category') === category) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+
+        // Interactive Subscription Form Handler
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('email-input');
+            const message = document.getElementById('form-message');
+            
+            if (emailInput.value) {
+                message.style.display = 'block';
+                emailInput.value = '';
+            }
+        }
+
+        // Active Navigation Highlight on Scroll
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

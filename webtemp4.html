@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison de Café // Artisan Coffee & Roastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Aesthetic Warm Earth-Tone Theme
+           ========================================================================== */
+        :root {
+            --bg-main: #f9f6f0;
+            --card-bg: #ffffff;
+            --text-primary: #2c2523;
+            --text-secondary: #706863;
+            --accent-warm: #c89d7c;
+            --accent-soft: #e8ded4;
+            --espresso-dark: #1b1513;
+            --border-light: #e6dfd5;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        /* ==========================================================================
+           Fixed Minimal Navigation Header
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(249, 246, 240, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--espresso-dark);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            transition: var(--transition);
+            padding-bottom: 4px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--accent-warm);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--espresso-dark);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           Main Layout & Section Setup
+           ========================================================================== */
+        main {
+            margin-top: 80px;
+        }
+
+        section {
+            min-height: calc(100vh - 80px);
+            padding: 80px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .badge-soft {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--espresso-dark);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            color: var(--espresso-dark);
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 48px;
+            max-width: 500px;
+        }
+
+        /* Buttons */
+        .btn-aesthetic {
+            display: inline-block;
+            background: var(--espresso-dark);
+            color: var(--bg-main);
+            padding: 16px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid var(--espresso-dark);
+            cursor: pointer;
+        }
+
+        .btn-aesthetic:hover {
+            background: var(--accent-warm);
+            border-color: var(--accent-warm);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(200, 157, 124, 0.25);
+        }
+
+        /* Grids & Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 36px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(44, 37, 35, 0.04);
+            border-color: var(--accent-warm);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            color: var(--espresso-dark);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           Page 1: Hero / Home
+           ========================================================================== */
+        .hero {
+            background: linear-gradient(135deg, #f3ece4 0%, #ebe2d7 100%);
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            padding: 80px 60px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--espresso-dark);
+            line-height: 1.05;
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            max-width: 480px;
+            margin-bottom: 36px;
+        }
+
+        /* ==========================================================================
+           Page 2: Menu
+           ========================================================================== */
+        .menu-price {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--accent-warm);
+            margin-top: 16px;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           Page 3: Subscriptions
+           ========================================================================== */
+        .plan-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .plan-card:hover {
+            border-color: var(--accent-warm);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(44, 37, 35, 0.05);
+        }
+
+        .price-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--espresso-dark);
+            margin: 16px 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            line-height: 2;
+        }
+
+        /* ==========================================================================
+           Page 4: Roast Lab
+           ========================================================================== */
+        .roast-bar {
+            height: 6px;
+            width: 100%;
+            background: var(--accent-soft);
+            border-radius: 10px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .roast-fill {
+            height: 100%;
+            background: var(--accent-warm);
+            border-radius: 10px;
+        }
+
+        /* ==========================================================================
+           Page 5: Locations & Contact
+           ========================================================================== */
+        .contact-form {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-warm);
+            background: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            header { padding: 15px 30px; flex-direction: column; gap: 12px; }
+            main { margin-top: 120px; }
+            section { padding: 60px 24px; }
+            .hero h1 { font-size: 3rem; }
+            .hero { padding: 50px 30px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Header Navigation -->
+    <header>
+        <a href="#home" class="logo">Maison de Café</a>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#menu" class="nav-item">Menu</a></li>
+            <li><a href="#subscriptions" class="nav-item">Subscriptions</a></li>
+            <li><a href="#lab" class="nav-item">Roastery</a></li>
+            <li><a href="#locations" class="nav-item">Contact</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <!-- PAGE 1: HOME -->
+        <section id="home">
+            <div class="hero">
+                <span class="badge-soft">Artisan Coffee House</span>
+                <h1>Crafted slowly, poured intentionally.</h1>
+                <p>Thoughtfully selected single-origin beans, micro-roasted in small batches to illuminate organic flavor profiles.</p>
+                <a href="#menu" class="btn-aesthetic">Explore Our Brews</a>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span style="color: var(--accent-warm); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">01 / Origin</span>
+                    <h3 style="margin-top: 8px;">Single-Origin Focus</h3>
+                    <p>Ethically harvested from high-altitude shade farms across Ethiopia, Colombia, and Guatemala.</p>
+                </div>
+                <div class="card">
+                    <span style="color: var(--accent-warm); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">02 / Craft</span>
+                    <h3 style="margin-top: 8px;">Conscious Roasting</h3>
+                    <p>Fluid-air roasting preserves delicate floral top-notes and rich caramel underlying undertones.</p>
+                </div>
+                <div class="card">
+                    <span style="color: var(--accent-warm); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;">03 / Freshness</span>
+                    <h3 style="margin-top: 8px;">Dispatched Daily</h3>
+                    <p>Hand-packed and shipped within 24 hours of roasting to ensure perfect bloom upon extraction.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: MENU -->
+        <section id="menu">
+            <span class="badge-soft">Curated Beverages</span>
+            <h2 class="section-title">The Coffee Menu</h2>
+            <p class="section-subtitle">A balanced collection of timeless espresso classics and signature seasonal infusions.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Velvet Cold Brew</h3>
+                    <p>18-hour slow steep with hints of dark cocoa, vanilla bean, and a silky smooth finish.</p>
+                    <span class="menu-price">$6.50</span>
+                </div>
+                <div class="card">
+                    <h3>Honey Oat Latte</h3>
+                    <p>Double shot espresso infused with organic wildflower honey, cinnamon, and steamed oat foam.</p>
+                    <span class="menu-price">$5.50</span>
+                </div>
+                <div class="card">
+                    <h3>Ceremonial Matcha</h3>
+                    <p>First-harvest Uji matcha whisked with warm almond milk and subtle lavender essence.</p>
+                    <span class="menu-price">$6.00</span>
+                </div>
+                <div class="card">
+                    <h3>Spiced Tonic Brew</h3>
+                    <p>Espresso poured over house-made botanical tonic water with a twist of dehydrated blood orange.</p>
+                    <span class="menu-price">$6.00</span>
+                </div>
+                <div class="card">
+                    <h3>Kyoto Drip Espresso</h3>
+                    <p>Precision slow drip extraction over ice, yielding a clean, wine-like clarity.</p>
+                    <span class="menu-price">$7.00</span>
+                </div>
+                <div class="card">
+                    <h3>Smoked Vanilla Flat</h3>
+                    <p>Microfoam steamed milk paired with single-origin espresso and Madagascar vanilla bean.</p>
+                    <span class="menu-price">$5.50</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: SUBSCRIPTIONS -->
+        <section id="subscriptions">
+            <span class="badge-soft">Membership</span>
+            <h2 class="section-title">Coffee Club</h2>
+            <p class="section-subtitle">Freshly roasted beans delivered right to your doorstep on a schedule tailored to you.</p>
+
+            <div class="grid-3">
+                <div class="plan-card">
+                    <div>
+                        <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary);">Minimalist</span>
+                        <h3>The Enthusiast</h3>
+                        <div class="price-tag">$24 <span style="font-size: 1rem; color: var(--text-secondary);">/ mo</span></div>
+                        <ul class="plan-features">
+                            <li>• 1x 250g Whole Bean / Month</li>
+                            <li>• Free Shipping</li>
+                            <li>• Tasting Cards & Origin Notes</li>
+                        </ul>
+                    </div>
+                    <button class="btn-aesthetic" onclick="subscribe('Enthusiast')">Subscribe</button>
+                </div>
+
+                <div class="plan-card" style="border-color: var(--accent-warm);">
+                    <div>
+                        <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-warm);">Most Preferred</span>
+                        <h3>The Connoisseur</h3>
+                        <div class="price-tag">$42 <span style="font-size: 1rem; color: var(--text-secondary);">/ mo</span></div>
+                        <ul class="plan-features">
+                            <li>• 2x 250g Micro-Lot Bags / Month</li>
+                            <li>• Free Shipping</li>
+                            <li>• Priority Access to Rare Harvests</li>
+                        </ul>
+                    </div>
+                    <button class="btn-aesthetic" style="background: var(--accent-warm); border-color: var(--accent-warm);" onclick="subscribe('Connoisseur')">Subscribe</button>
+                </div>
+
+                <div class="plan-card">
+                    <div>
+                        <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary);">Atelier</span>
+                        <h3>The Reserve</h3>
+                        <div class="price-tag">$78 <span style="font-size: 1rem; color: var(--text-secondary);">/ mo</span></div>
+                        <ul class="plan-features">
+                            <li>• 4x 250g Curated Roasts / Month</li>
+                            <li>• Free Shipping</li>
+                            <li>• Complimentary Cupping Glassware</li>
+                        </ul>
+                    </div>
+                    <button class="btn-aesthetic" onclick="subscribe('Reserve')">Subscribe</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: LAB ROASTS -->
+        <section id="lab">
+            <span class="badge-soft">Micro-Lots</span>
+            <h2 class="section-title">Roast Profiles</h2>
+            <p class="section-subtitle">Exploring spectrums of flavor through careful temperature control and processing techniques.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Ethiopia Yirgacheffe</h3>
+                    <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-warm); margin-bottom: 8px;">Anaerobic Natural</p>
+                    <div class="roast-bar"><div class="roast-fill" style="width: 30%;"></div></div>
+                    <p style="margin-top: 12px;">Light Roast • Jasmine, Bergamot, Wild Blueberry</p>
+                </div>
+
+                <div class="card">
+                    <h3>Colombia Huila</h3>
+                    <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-warm); margin-bottom: 8px;">Honey Processed</p>
+                    <div class="roast-bar"><div class="roast-fill" style="width: 55%;"></div></div>
+                    <p style="margin-top: 12px;">Medium Roast • Red Apple, Toasted Hazelnut, Milk Chocolate</p>
+                </div>
+
+                <div class="card">
+                    <h3>Guatemala Antigua</h3>
+                    <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-warm); margin-bottom: 8px;">Washed Process</p>
+                    <div class="roast-bar"><div class="roast-fill" style="width: 80%;"></div></div>
+                    <p style="margin-top: 12px;">Dark Roast • Dark Cacao, Plum, Subtle Cinnamon</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: LOCATIONS & CONTACT -->
+        <section id="locations">
+            <span class="badge-soft">Visit Us</span>
+            <h2 class="section-title">Stores & Inquiries</h2>
+            <p class="section-subtitle">We invite you to experience our cafes or reach out for custom orders.</p>
+
+            <div class="grid-3" style="align-items: start;">
+                <div>
+                    <div class="card" style="margin-bottom: 24px;">
+                        <h3>Flagship Atelier</h3>
+                        <p>104 Botanical Way, Suite 4<br>Mon – Sun: 07:00 – 19:00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Eastside Espresso Bar</h3>
+                        <p>88 River Street, Market District<br>Mon – Fri: 07:00 – 16:00</p>
+                    </div>
+                </div>
+
+                <div class="contact-form" style="grid-column: span 2;">
+                    <h3 style="font-size: 2rem; margin-bottom: 20px;">Send a Note</h3>
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="e.g. Elena Rostova" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="e.g. elena@domain.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="4" placeholder="How can we assist you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-aesthetic" style="width: 100%;">Transmit Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navigation Scroll Highlight Script -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        function subscribe(plan) {
+            alert(`Thank you for selecting the ${plan} plan. Redirecting to checkout.`);
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            alert('Your message has been sent successfully.');
+        }
+    </script>
+</body>
+</html>
